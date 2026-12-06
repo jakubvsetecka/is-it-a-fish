@@ -58,8 +58,9 @@ separator, empty cells for missing values and `|` between several values in one 
 - `fish_label_taxa.csv`: every phylum/class/order in the sample and whether it counts as fish.
 - `provenance.json`: source versions, retrieval dates, query checksums, software versions, counts.
 
-Only trait records from resources marked `open` (CC0 or CC BY) in
-`licenses/traitbank_resources.csv` are published. Records from other resources are used in the analysis (variant `all`) but stay in
+Only trait records from resources marked `open` in `licenses/traitbank_resources.csv` are
+published: CC0, CC BY, and resources without stated license, which EOL's licensing policy
+declares free of re-use restrictions (see `licenses/README.md`). Records from other resources are used in the analysis (variant `all`) but stay in
 `data/interim/`; anyone can re-create them from the public TraitBank dump with this code.
 
 **Results (`results/`)**

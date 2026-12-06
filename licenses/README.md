@@ -7,14 +7,20 @@ for this dataset, with the evidence used (checked 2026-12-06; eol.org resource p
 bot check and opendata.eol.org no longer resolves, so archived copies of the EOL open data
 portal were used).
 
+Seven resources compiled by EOL from the literature (392, 979, 972, 930, 1125, 499, 754) state
+no license. EOL's licensing policy (https://media.eol.org/info/eol_licensing_policy) says: "If
+there is no re-use information associated with an item (e.g. individual data records in the data
+tab), then there are no re-use restrictions on this content." They are therefore treated as open
+and published with attribution (resource and citation per record in `traits_long.csv`). The
+records are factual statements, and only a small extract of TraitBank is published.
+
 `status` decides what `join.py` publishes:
 
 | status | meaning | published? |
 |---|---|---|
-| open | CC0 or CC BY | yes (attribution kept in `traits_long.csv`: resource, citation) |
+| open | CC0, CC BY, or no re-use restrictions per EOL policy | yes (attribution kept in `traits_long.csv`: resource, citation) |
 | sharealike | CC BY-SA | only if `licenses.publish_sharealike: true` (output must then be CC BY-SA) |
 | restricted | non-commercial or no redistribution | no |
-| unspecified | no license stated by EOL or the source | no |
 | unreviewed | not in this file | no |
 
 Records that are not published are still used in the analysis (variant `all`); they stay in

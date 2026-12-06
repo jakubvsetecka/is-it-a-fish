@@ -14,10 +14,10 @@ resource_id,resource_name,license,status,checked_on,evidence
 395,FishBase,CC BY-NC 4.0,restricted,2026-12-06,https://www.fishbase.se/
 5,IUCN Red List,IUCN terms of use (no redistribution),restricted,2026-12-06,https://www.iucnredlist.org/terms/terms-of-use
 640,Species+ (CITES),Species+ terms of use,restricted,2026-12-06,https://speciesplus.net/terms-of-use
-392,Mineralogy (EOL; mineralogy of hard parts from literature),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519163744/https://opendata.eol.org/dataset/mineralogy
-979,Ladich and Popper 2004 (Parallel Evolution in Fish Hearing Organs),not specified,unspecified,2026-12-06,https://web.archive.org/web/20231130012710/https://opendata.eol.org/dataset/ladich-and-popper-2004
-972,Dooling et al. 2000 (Hearing in Birds and Reptiles),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519222022/https://opendata.eol.org/dataset/dooling-et-al-2000
-1125,Namigai et al. 2014 (left-right asymmetry in the Bilateria),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519212723/https://opendata.eol.org/dataset/namigai-et-al-2014
-930,Land and Fernald 1992 (The Evolution of Eyes),not specified,unspecified,2026-12-06,https://web.archive.org/web/20220601054738/https://opendata.eol.org/dataset/land-and-fernald-1992
-499,OBIS environmental data records,not specified,unspecified,2026-12-06,https://web.archive.org/web/20240814092605/https://opendata.eol.org/dataset/obis
-754,MADtraits (natdb),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519185245/https://opendata.eol.org/dataset/natdb
+392,Mineralogy (EOL; mineralogy of hard parts from literature),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20230519163744/https://opendata.eol.org/dataset/mineralogy
+979,Ladich and Popper 2004 (Parallel Evolution in Fish Hearing Organs),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20231130012710/https://opendata.eol.org/dataset/ladich-and-popper-2004
+972,Dooling et al. 2000 (Hearing in Birds and Reptiles),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20230519222022/https://opendata.eol.org/dataset/dooling-et-al-2000
+1125,Namigai et al. 2014 (left-right asymmetry in the Bilateria),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20230519212723/https://opendata.eol.org/dataset/namigai-et-al-2014
+930,Land and Fernald 1992 (The Evolution of Eyes),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20220601054738/https://opendata.eol.org/dataset/land-and-fernald-1992
+499,OBIS environmental data records,"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20240814092605/https://opendata.eol.org/dataset/obis
+754,MADtraits (natdb),"No license stated; EOL policy: no re-use restrictions",open,2026-12-06,https://media.eol.org/info/eol_licensing_policy ; https://web.archive.org/web/20230519185245/https://opendata.eol.org/dataset/natdb
