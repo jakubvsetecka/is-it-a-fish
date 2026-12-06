@@ -1,6 +1,9 @@
 # Downloaded and intermediate data (re-created by run_all.sh)
 data/raw/
 data/interim/
+# Published data lives in the repository deposit, not in git
+data/processed/
+*.log
 data_dev/
 results_dev/
 .venv/

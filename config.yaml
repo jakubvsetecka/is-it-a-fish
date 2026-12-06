@@ -92,7 +92,7 @@ features:
     predicate: "^locomotion$"
     value: "swim|natat|anguilliform|carangiform|thunniform|ostraciiform|labriform|rajiform|amiiform|balistiform|tetraodontiform|undulat"
   bony_skeleton:
-    predicate: "mineralized (skeleton|tissue) contains"
+    predicate: "mineralized (?:skeleton|tissue) contains"
     value: "apatite|calcium phosphate"
   has_eardrum:
     predicate: "^auditory system$"
