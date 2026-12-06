@@ -1,0 +1,9 @@
+resource_id,resource_name,license,status,checked_on,evidence
+459,World Register of Marine Species (WoRMS),CC BY 4.0,open,,https://www.marinespecies.org/about.php#what_is_worms
+486,Plazi treatments,CC0 1.0,open,,https://plazi.org/legal/
+413,Wikipedia (structured extraction),CC BY-SA 4.0,sharealike,,https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+427,Animal Diversity Web,CC BY-NC-SA 3.0,restricted,,https://animaldiversity.org/about/
+395,FishBase,CC BY-NC 4.0,restricted,,https://www.fishbase.se/
+5,IUCN Red List,IUCN terms of use (no redistribution),restricted,,https://www.iucnredlist.org/terms/terms-of-use
+640,Species+ (CITES),Species+ terms of use,restricted,,https://speciesplus.net/terms-of-use
+50,AnAge (Human Ageing Genomic Resources),to check,unreviewed,,https://genomics.senescence.info/

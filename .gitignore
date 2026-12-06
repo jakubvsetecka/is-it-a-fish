@@ -1,0 +1,7 @@
+# Downloaded and intermediate data (re-created by run_all.sh)
+data/raw/
+data/interim/
+data_dev/
+results_dev/
+.venv/
+__pycache__/

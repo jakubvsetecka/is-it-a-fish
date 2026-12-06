@@ -1,0 +1,121 @@
+# Parameters for the "Is It a Fish?" pipeline.
+# Every script reads this file. Select a profile with --profile (default: full).
+# Values under profiles.<name> override the top-level values.
+
+seed: 20261206            # fixes the random sample of candidates
+data_dir: data            # raw/, interim/ and processed/ live under here
+results_dir: results
+
+http:
+  # Wikidata and GBIF ask clients to identify themselves. Add a contact address
+  # (e.g. a project URL or e-mail) when you run the pipeline.
+  user_agent: "is-it-a-fish-pipeline/1.0 (research data pipeline; python-requests)"
+  timeout_s: 120
+  max_retries: 5
+  gbif_workers: 4         # parallel requests to the GBIF API
+
+# ---------------------------------------------------------------- Wikidata
+wikidata:
+  endpoint: https://query.wikidata.org/sparql
+  # Sampling frames. Each group is a list of "anchor" taxa (scientific names, as in
+  # Wikidata P225). Candidates are species-rank items below an anchor that have a
+  # GBIF taxon ID (P846) and an English Wikipedia article.
+  # The fish frame uses FishBase species ID (P938) instead of an anchor, because
+  # querying everything below Actinopterygii times out.
+  # The group is only a sampling frame. The fish label comes from GBIF (join.py).
+  groups:
+    fish:
+      fishbase: true
+    aquatic_nonfish:
+      anchors: [Cetacea, Pinnipedia, Sirenia, Lutrinae, Sphenisciformes, Gaviiformes,
+                Cheloniidae, Dermochelyidae, Caudata, Anura, Cephalopoda, Decapoda,
+                Asteroidea, Echinoidea, Holothuroidea, Scyphozoa, Cubozoa]
+    land_control:
+      anchors: [Felidae, Canidae, Bovidae, Cervidae, Equidae, Primates, Sciuridae,
+                Muridae, Passeriformes, Accipitridae, Galliformes, Columbidae,
+                Iguania, Viperidae, Testudinidae, Formicidae, Carabidae,
+                Papilionidae, Nymphalidae, Araneidae]
+  # How many candidates to draw per group (before the GBIF/EOL/trait filters).
+  candidates_per_group: {fish: 1500, aquatic_nonfish: 1200, land_control: 1000}
+
+# ---------------------------------------------------------------- GBIF
+gbif:
+  api: https://api.gbif.org/v1
+  backbone_dataset_key: d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
+
+# Taxonomic "fish" label (paraphyletic): Chordata, minus tetrapods and minus
+# non-vertebrate chordates. GBIF gives ray-finned fish no class, so an empty
+# class inside Chordata counts as fish only if the order is not a tetrapod order.
+fish_label:
+  phylum: Chordata
+  exclude_classes: [Mammalia, Aves, Reptilia, Amphibia, Testudines, Crocodylia,
+                    Squamata, Sphenodontia, Lepidosauria,
+                    Ascidiacea, Thaliacea, Appendicularia, Leptocardii]
+  exclude_orders: [Testudines, Crocodylia, Squamata, Rhynchocephalia]
+
+# ---------------------------------------------------------------- EOL TraitBank
+traitbank:
+  zenodo_api: https://zenodo.org/api
+  zenodo_record: "13305577"          # "All trait data", EOL (snapshot 2024-02-09)
+  file_name: traits_all.zip
+  # Optional fallback for predicate labels if the dump's terms.csv lacks names.
+  terms_yaml_url: https://raw.githubusercontent.com/EOL/eol_terms/main/resources/terms.yml
+  chunk_rows: 1000000
+
+# ---------------------------------------------------------------- Join / filters
+join:
+  min_traits: 10              # distinct predicates per animal (all records)
+  final_per_group: {fish: 600, aquatic_nonfish: 450, land_control: 450}
+  wide_max_traits: 40         # trait columns in is_it_a_fish.csv
+  wide_min_coverage: 0.25     # share of animals that must have the trait
+
+# License review of TraitBank resources: see licenses/traitbank_resources.csv.
+# Only records from resources marked "open" are published. Records from other
+# resources are used for the analysis but never leave data/interim/.
+licenses:
+  resources_file: licenses/traitbank_resources.csv
+  publish_sharealike: false   # true would also publish CC BY-SA records (output then CC BY-SA)
+
+# ---------------------------------------------------------------- Rules
+# A feature is derived from trait records: predicate label matches `predicate`
+# (regex), value label matches `value` (regex). True if any record matches,
+# False if the predicate is present but no value matches, unknown if absent.
+features:
+  swims:
+    predicate: "^locomotion$"
+    value: "swim|natat|anguilliform|carangiform|thunniform|ostraciiform|labriform|rajiform|amiiform|balistiform|tetraodontiform|undulat"
+  bony_skeleton:
+    predicate: "skeleton"
+    value: "apatite|bone"
+  has_eardrum:
+    predicate: "auditory"
+    value: "tympan"
+  lays_eggs:
+    predicate: "^reproduction$|reproductive"
+    value: "ovipar"
+  lives_in_water:
+    predicate: "^habitat$"
+    value: "marine|freshwater|aquatic|ocean|sea\\b|river|lake|reef|pelagic|benthic|estuar"
+
+rules:
+  R0_lives_in_water: [lives_in_water]
+  R1_swims: [swims]
+  R2_swims_bony: [swims, bony_skeleton]
+  R3_swims_bony_no_eardrum: [swims, bony_skeleton, "not has_eardrum"]
+  R4_R3_lays_eggs: [swims, bony_skeleton, "not has_eardrum", lays_eggs]
+  R5_no_eardrum_bony: [bony_skeleton, "not has_eardrum"]
+
+decision_tree:
+  max_depth: 3
+  min_value_support: 20       # one-hot trait values seen in at least this many animals
+  cv_folds: 5
+
+profiles:
+  full: {}
+  dev:
+    data_dir: data_dev
+    results_dir: results_dev
+    wikidata:
+      candidates_per_group: {fish: 120, aquatic_nonfish: 120, land_control: 120}
+    join:
+      final_per_group: {fish: 60, aquatic_nonfish: 60, land_control: 60}
