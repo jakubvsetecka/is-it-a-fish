@@ -6,7 +6,10 @@ taxa, which often restate the taxonomy), and only records of openly licensed
 resources ("published", reproducible from the deposited data alone). A rule predicts "fish" when all its conditions hold, "not
 fish" when one known condition fails, and "unknown" when a needed trait is missing.
 
-Outputs (results/): rule_metrics.csv, misclassified.csv, decision_tree_metrics.csv,
+Each rule is scored on the animals where it is decidable ("decidable") and, as a
+sensitivity check, only on animals where every trait it needs is known ("complete_cases").
+
+Outputs (results/): rule_metrics.csv, feature_coverage.csv, misclassified.csv, decision_tree_metrics.csv,
 decision_tree.txt, figures/rule_precision_recall.png.
 """
 
@@ -83,16 +86,30 @@ def main() -> None:
                                             "False": False}).astype("boolean"))
                 for k, v in variants.items()}
 
-    rows, errors = [], []
+    group_sets = [("overall", table.index)] + [
+        (g, table.index[groups == g]) for g in sorted(groups.unique())]
+    rows, errors, coverage = [], [], []
     for variant, feats in variants.items():
         cov = feats.notna().mean().round(3).to_dict()
         log.info("feature coverage (%s): %s", variant, cov)
+        for feat in feat_names:
+            for grp, idx in group_sets:
+                col = feats.loc[idx, feat]
+                coverage.append({"variant": variant, "feature": feat, "group": grp,
+                                 "n": len(col), "n_known": int(col.notna().sum()),
+                                 "share_known": round(float(col.notna().mean()), 4),
+                                 "n_true": int((col == True).sum())})  # noqa: E712
         for rule, conds in cfg["rules"].items():
             pred = apply_rule(feats, conds)
-            for grp, idx in [("overall", table.index)] + [
-                    (g, table.index[groups == g]) for g in sorted(groups.unique())]:
-                rows.append({"variant": variant, "rule": rule, "conditions": " AND ".join(conds),
-                             "group": grp, **metrics(truth[idx], pred[idx])})
+            # Complete cases: animals where every trait the rule needs is known, so that
+            # missing data cannot decide the outcome (sensitivity check).
+            needed = [c[4:] if c.startswith("not ") else c for c in conds]
+            complete = feats[needed].notna().all(axis=1)
+            for grp, idx in group_sets:
+                for subset, sub_idx in (("decidable", idx), ("complete_cases", idx[complete[idx]])):
+                    rows.append({"variant": variant, "rule": rule,
+                                 "conditions": " AND ".join(conds), "group": grp,
+                                 "subset": subset, **metrics(truth[sub_idx], pred[sub_idx])})
             wrong = pred.notna() & (pred.fillna(False).astype(bool) != truth)
             for page in table.index[wrong]:
                 r = table.loc[page]
@@ -107,9 +124,10 @@ def main() -> None:
 
     rm = pd.DataFrame(rows)
     rm.round(4).to_csv(paths.results / "rule_metrics.csv", index=False)
+    pd.DataFrame(coverage).to_csv(paths.results / "feature_coverage.csv", index=False)
     pd.DataFrame(errors).to_csv(paths.results / "misclassified.csv", index=False)
     log.info("rule metrics (overall):\n%s", rm[rm["group"] == "overall"][
-        ["variant", "rule", "coverage", "precision", "recall", "f1"]].round(3).to_string(index=False))
+        ["variant", "rule", "subset", "n_known", "coverage", "precision", "recall", "f1"]].round(3).to_string(index=False))
 
     # ---- decision tree baseline
     dt_cfg = cfg["decision_tree"]
@@ -148,7 +166,7 @@ def plot(rm: pd.DataFrame, path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    d0 = rm[rm["group"] == "overall"]
+    d0 = rm[(rm["group"] == "overall") & (rm["subset"] == "decidable")]
     variants = list(dict.fromkeys(d0["variant"]))
     rules = list(dict.fromkeys(d0["rule"]))
     y = np.arange(len(rules))

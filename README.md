@@ -68,6 +68,9 @@ declares free of re-use restrictions (see `licenses/README.md`). Records from ot
 - `rule_metrics.csv`: precision, recall, F1 and coverage per rule, overall and per sampling group,
   for three feature sets: all records (`all`), records attached directly to the species without
   traits inherited from ancestor taxa (`direct`), and published records only (`published`).
+  `subset = decidable` scores each rule where it gives an answer; `subset = complete_cases` only
+  where every trait it needs is known (sensitivity check for missing data).
+- `feature_coverage.csv`: share of animals with each feature known, per feature set and group.
 - `misclassified.csv`: the "false fish" and "missed fish" of every rule.
 - `decision_tree_metrics.csv`, `decision_tree.txt`: shallow decision tree baseline (cross-validated).
 - `figures/rule_precision_recall.png`.
@@ -98,6 +101,13 @@ hold, "not fish" if a known condition fails, and "unknown" otherwise; precision 
 computed over the animals where the rule is decidable, and `coverage` gives that share.
 A "lays eggs" rule from the use case was dropped: TraitBank has no oviparity values for the
 sampled animals.
+
+**Known limitation: uneven trait coverage.** Traits are missing for some animals, and not at
+random. In the 2026-12-06 run, `swims` is known for only 14% of fish but 80% of aquatic non-fish
+and 92% of land animals, so rules using it are judged mostly on non-fish. Animals are not
+filtered to complete trait sets (requiring `swims` would drop 86% of the fish); instead,
+coverage is reported per group (`feature_coverage.csv`) and every rule is also scored on complete
+cases only. The skeleton and eardrum features cover all groups (92-100%).
 
 Many TraitBank records are attached to a higher taxon (e.g. a class) and inherited by every
 species in it. Such records partly restate the taxonomy, so the `direct` variant shows how much
