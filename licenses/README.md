@@ -7,7 +7,8 @@ for this dataset, with the evidence used (checked 2026-12-06; eol.org resource p
 bot check and opendata.eol.org no longer resolves, so archived copies of the EOL open data
 portal were used).
 
-Seven resources compiled by EOL from the literature (392, 979, 972, 930, 1125, 499, 754) state
+Eleven resources compiled by EOL from the literature (392, 499, 754, 930, 970, 971, 972, 973,
+979, 981, 1125) state
 no license. EOL's licensing policy (https://media.eol.org/info/eol_licensing_policy) says: "If
 there is no re-use information associated with an item (e.g. individual data records in the data
 tab), then there are no re-use restrictions on this content." They are therefore treated as open
