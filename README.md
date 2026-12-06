@@ -117,7 +117,8 @@ pip install -r requirements.txt
 ./run_all.sh full    # final run into data/ and results/
 ```
 
-Each step can also be run alone, e.g. `python scripts/evaluate.py --profile full`. API responses
+For the deposited version, run the pipeline from a commit of this folder, so that
+`provenance.json` (`run.git_commit`) points to the exact code. Each step can also be run alone, e.g. `python scripts/evaluate.py --profile full`. API responses
 are cached in `data/raw/`, so a rerun does not query GBIF again. Wikidata changes continuously, so a
 fresh `fetch_wikidata.py` run can select slightly different species; the deposited
 `data/processed/` files are the reference.

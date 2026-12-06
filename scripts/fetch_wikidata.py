@@ -123,23 +123,24 @@ class Sparql:
         return self._try(self.fallback, fallback_query(query)), self.fallback
 
 
-def run_query(sparql: Sparql, query: str, cache_file) -> tuple[pd.DataFrame, str]:
+def run_query(sparql: Sparql, query: str, cache_file) -> tuple[pd.DataFrame, str, str]:
     """Run a query, or reuse the stored response if this exact query already succeeded."""
     sha = sha256_text(query)
     cached = json.loads(cache_file.read_text()) if cache_file.exists() else None
     if cached and cached.get("query_sha256") == sha:
         log.info("reusing stored response %s (from %s, %s)", cache_file.name,
                  cached["endpoint"], cached["retrieved_at"])
-        data, endpoint = cached["response"], cached["endpoint"]
+        data, endpoint, retrieved = cached["response"], cached["endpoint"], cached["retrieved_at"]
     else:
         data, endpoint = sparql.query(query)
+        retrieved = now_utc()
         cache_file.write_text(json.dumps({
-            "query_sha256": sha, "endpoint": endpoint, "retrieved_at": now_utc(),
+            "query_sha256": sha, "endpoint": endpoint, "retrieved_at": retrieved,
             "response": data}), encoding="utf-8")
     rows = [{k: v["value"] for k, v in b.items()} for b in data["results"]["bindings"]]
     df = pd.DataFrame(rows, columns=["item", "taxonName", "gbif", "eol", "article", "anchorName"])
     df["qid"] = df["item"].str.rsplit("/", n=1).str[-1]
-    return df, endpoint
+    return df, endpoint, retrieved
 
 
 def data_timestamp(sparql: Sparql) -> dict | None:
@@ -189,12 +190,12 @@ def main() -> None:
         queries[group] = query
         (qdir / f"{group}.rq").write_text(query + "\n", encoding="utf-8")
         try:
-            raw_df, endpoint = run_query(sparql, query, rdir / f"{group}.json")
+            raw_df, endpoint, retrieved = run_query(sparql, query, rdir / f"{group}.json")
         except Exception as exc:
             log.error("query %s failed: %s", group, exc)
             failed.append(group)
             continue
-        endpoints[group] = endpoint
+        endpoints[group] = {"endpoint": endpoint, "retrieved_at": retrieved}
         if endpoint != sparql.primary:
             (qdir / f"{group}.fallback.rq").write_text(fallback_query(query) + "\n",
                                                         encoding="utf-8")
@@ -241,8 +242,9 @@ def main() -> None:
         "license": "CC0 1.0",
         "endpoint": cfg["wikidata"]["endpoint"],
         "fallback_endpoint": cfg["wikidata"].get("fallback_endpoint"),
-        "query_endpoints": endpoints,
-        "retrieved_at": started,
+        # Endpoint and time of each query's response (stored responses are reused on reruns).
+        "queries": endpoints,
+        "run_at": started,
         "data_last_modified": data_timestamp(sparql),
         "queries_sha256": {k: sha256_text(v) for k, v in queries.items()},
         "queries_dir": str(qdir.relative_to(paths.raw.parent.parent)),
