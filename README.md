@@ -26,7 +26,8 @@ is-it-a-fish/
 ├── requirements.txt
 ├── run_all.sh                  runs the five steps in order
 ├── licenses/
-│   └── traitbank_resources.csv license review of TraitBank resources (open / sharealike / restricted / unreviewed)
+│   ├── README.md               how the license review works
+│   └── traitbank_resources.csv license of each TraitBank resource, with evidence
 ├── scripts/
 │   ├── common.py               config, paths, HTTP retries, provenance helpers
 │   ├── fetch_wikidata.py       1. candidate species from Wikidata
@@ -57,14 +58,15 @@ separator, empty cells for missing values and `|` between several values in one 
 - `fish_label_taxa.csv`: every phylum/class/order in the sample and whether it counts as fish.
 - `provenance.json`: source versions, retrieval dates, query checksums, software versions, counts.
 
-Only trait records from resources marked `open` in `licenses/traitbank_resources.csv` are
-published. Records from other resources are used in the analysis (variant `all`) but stay in
+Only trait records from resources marked `open` (CC0 or CC BY) in
+`licenses/traitbank_resources.csv` are published. Records from other resources are used in the analysis (variant `all`) but stay in
 `data/interim/`; anyone can re-create them from the public TraitBank dump with this code.
 
 **Results (`results/`)**
 
 - `rule_metrics.csv`: precision, recall, F1 and coverage per rule, overall and per sampling group,
-  for features from all records (`all`) and from published records only (`published`).
+  for three feature sets: all records (`all`), records attached directly to the species without
+  traits inherited from ancestor taxa (`direct`), and published records only (`published`).
 - `misclassified.csv`: the "false fish" and "missed fish" of every rule.
 - `decision_tree_metrics.csv`, `decision_tree.txt`: shallow decision tree baseline (cross-validated).
 - `figures/rule_precision_recall.png`.
@@ -76,6 +78,29 @@ to the phylum Chordata and is neither a tetrapod (Mammalia, Aves, Reptilia, Amph
 classes/orders GBIF uses) nor a non-vertebrate chordate (tunicates, lancelets). Ray-finned fish
 have no class in the GBIF Backbone, which this definition handles. The exact lists are in
 `config.yaml` (`fish_label`) and the result per taxon is in `fish_label_taxa.csv`.
+
+## Rules and features
+
+Features are derived from TraitBank records by matching trait and value labels (regular
+expressions in `config.yaml`, `features`). A feature is `True` if a matching value exists, `False`
+if the trait is present with other values only, and empty (unknown) if the trait is missing.
+
+| Feature | TraitBank trait | True if the value is |
+|---|---|---|
+| `swims` | locomotion | swimming, undulatory, anguilliform, ... |
+| `bony_skeleton` | mineralized skeleton / tissue contains | apatite, calcium phosphate |
+| `has_eardrum` | auditory system | tympanic middle ear |
+| `lives_in_water` | habitat | marine, freshwater, reef, pelagic, ... |
+
+Rules R0-R5 combine these (see `config.yaml`, `rules`). A rule says "fish" if all conditions
+hold, "not fish" if a known condition fails, and "unknown" otherwise; precision and recall are
+computed over the animals where the rule is decidable, and `coverage` gives that share.
+A "lays eggs" rule from the use case was dropped: TraitBank has no oviparity values for the
+sampled animals.
+
+Many TraitBank records are attached to a higher taxon (e.g. a class) and inherited by every
+species in it. Such records partly restate the taxonomy, so the `direct` variant shows how much
+of a rule's success depends on them.
 
 ## How to reproduce
 

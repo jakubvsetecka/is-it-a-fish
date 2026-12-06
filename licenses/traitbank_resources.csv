@@ -1,9 +1,23 @@
 resource_id,resource_name,license,status,checked_on,evidence
-459,World Register of Marine Species (WoRMS),CC BY 4.0,open,,https://www.marinespecies.org/about.php#what_is_worms
-486,Plazi treatments,CC0 1.0,open,,https://plazi.org/legal/
-413,Wikipedia (structured extraction),CC BY-SA 4.0,sharealike,,https://en.wikipedia.org/wiki/Wikipedia:Copyrights
-427,Animal Diversity Web,CC BY-NC-SA 3.0,restricted,,https://animaldiversity.org/about/
-395,FishBase,CC BY-NC 4.0,restricted,,https://www.fishbase.se/
-5,IUCN Red List,IUCN terms of use (no redistribution),restricted,,https://www.iucnredlist.org/terms/terms-of-use
-640,Species+ (CITES),Species+ terms of use,restricted,,https://speciesplus.net/terms-of-use
-50,AnAge (Human Ageing Genomic Resources),to check,unreviewed,,https://genomics.senescence.info/
+459,World Register of Marine Species (WoRMS),CC BY 4.0,open,2026-12-06,https://www.marinespecies.org/about.php#what_is_worms
+486,Plazi treatments,CC0 1.0,open,2026-12-06,https://plazi.org/legal/
+1143,Cellularity and growth form (EOL compilation),CC0 1.0,open,2026-12-06,https://web.archive.org/web/20240813212302/https://opendata.eol.org/dataset/cellularity-growth-form
+832,Fairbairn 2013 (Odd couples; Dryad doi:10.5061/dryad.n48cm),CC0 1.0 (upstream Dryad data package; not stated on EOL),open,2026-12-06,https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.n48cm
+50,AnAge (Human Ageing Genomic Resources),CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20240814054208/https://opendata.eol.org/dataset/anage
+20,Wildfinder (WWF 2006),CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20230518233754/https://opendata.eol.org/dataset/wwf2006
+173,PanTHERIA (Jones et al. 2009),CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20241114084142/https://opendata.eol.org/dataset/pantheria
+452,Paleobiology Database,CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20240812215620/https://opendata.eol.org/dataset/pbdb
+693,Morgan Ernest 2003 (life history of placental mammals),CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20240814102120/https://opendata.eol.org/dataset/morganernest2003
+692,Kappeler et al. 2013 (mammalian social behaviour),CC BY (version not stated),open,2026-12-06,https://web.archive.org/web/20230519144212/https://opendata.eol.org/dataset/kappelerpmetal2013
+413,Wikipedia (structured extraction),CC BY-SA 4.0,sharealike,2026-12-06,https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+427,Animal Diversity Web,CC BY-NC-SA 3.0,restricted,2026-12-06,https://animaldiversity.org/about/
+395,FishBase,CC BY-NC 4.0,restricted,2026-12-06,https://www.fishbase.se/
+5,IUCN Red List,IUCN terms of use (no redistribution),restricted,2026-12-06,https://www.iucnredlist.org/terms/terms-of-use
+640,Species+ (CITES),Species+ terms of use,restricted,2026-12-06,https://speciesplus.net/terms-of-use
+392,Mineralogy (EOL; mineralogy of hard parts from literature),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519163744/https://opendata.eol.org/dataset/mineralogy
+979,Ladich and Popper 2004 (Parallel Evolution in Fish Hearing Organs),not specified,unspecified,2026-12-06,https://web.archive.org/web/20231130012710/https://opendata.eol.org/dataset/ladich-and-popper-2004
+972,Dooling et al. 2000 (Hearing in Birds and Reptiles),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519222022/https://opendata.eol.org/dataset/dooling-et-al-2000
+1125,Namigai et al. 2014 (left-right asymmetry in the Bilateria),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519212723/https://opendata.eol.org/dataset/namigai-et-al-2014
+930,Land and Fernald 1992 (The Evolution of Eyes),not specified,unspecified,2026-12-06,https://web.archive.org/web/20220601054738/https://opendata.eol.org/dataset/land-and-fernald-1992
+499,OBIS environmental data records,not specified,unspecified,2026-12-06,https://web.archive.org/web/20240814092605/https://opendata.eol.org/dataset/obis
+754,MADtraits (natdb),not specified,unspecified,2026-12-06,https://web.archive.org/web/20230519185245/https://opendata.eol.org/dataset/natdb

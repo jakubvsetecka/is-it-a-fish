@@ -80,6 +80,7 @@ class Paths:
         self.linked = self.interim / "animals_linked.csv"
         self.traits_all = self.interim / "traits_long_all.csv.gz"
         self.features_all = self.interim / "features_all.csv"
+        self.features_direct = self.interim / "features_direct.csv"
         self.resource_summary = self.interim / "traitbank_resource_summary.csv"
 
         self.is_it_a_fish = self.processed / "is_it_a_fish.csv"
@@ -165,6 +166,19 @@ def run_metadata(cfg: dict) -> dict:
         "pandas": pandas.__version__,
         "config_sha256": sha256_text(json.dumps(cfg, sort_keys=True)),
     }
+
+
+def open_member(zf, name):
+    """Open a zip member for streaming, ignoring its declared uncompressed size.
+
+    The TraitBank zip stores traits.csv (6.2 GB) without zip64 records, so its
+    size field wrapped around 4 GiB (it says 1.9 GB). zipfile would stop there and
+    report a bad CRC. Read the deflate stream to its real end instead; the CRC-32
+    in the archive is still checked when the stream ends.
+    """
+    info = copy.copy(zf.getinfo(name) if isinstance(name, str) else name)
+    info.file_size = 1 << 62
+    return zf.open(info)
 
 
 def stable_rank(key: str, seed: int) -> str:

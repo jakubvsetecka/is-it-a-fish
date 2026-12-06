@@ -17,6 +17,13 @@ http:
 # ---------------------------------------------------------------- Wikidata
 wikidata:
   endpoint: https://query.wikidata.org/sparql
+  # If WDQS is overloaded (rate limits, truncated or timed-out responses), queries go
+  # to the fallback, a QLever mirror of Wikidata. Provenance records which answered.
+  fallback_endpoint: https://qlever.dev/api/wikidata
+  min_interval_s: 65        # WDQS may rate-limit to 1 request/min when overloaded
+  fallback_min_interval_s: 10
+  primary_attempts: 2       # tries per query on WDQS before using the fallback
+  primary_give_up_after: 2  # failed queries in a row, then only the fallback
   # Sampling frames. Each group is a list of "anchor" taxa (scientific names, as in
   # Wikidata P225). Candidates are species-rank items below an anchor that have a
   # GBIF taxon ID (P846) and an English Wikipedia article.
@@ -85,25 +92,24 @@ features:
     predicate: "^locomotion$"
     value: "swim|natat|anguilliform|carangiform|thunniform|ostraciiform|labriform|rajiform|amiiform|balistiform|tetraodontiform|undulat"
   bony_skeleton:
-    predicate: "skeleton"
-    value: "apatite|bone"
+    predicate: "mineralized (skeleton|tissue) contains"
+    value: "apatite|calcium phosphate"
   has_eardrum:
-    predicate: "auditory"
-    value: "tympan"
-  lays_eggs:
-    predicate: "^reproduction$|reproductive"
-    value: "ovipar"
+    predicate: "^auditory system$"
+    value: "^tympanic middle ear$"
   lives_in_water:
     predicate: "^habitat$"
     value: "marine|freshwater|aquatic|ocean|sea\\b|river|lake|reef|pelagic|benthic|estuar"
+# Not used: "lays eggs". TraitBank has no oviparity values for the sampled animals
+# (the "reproduction" trait holds sexual reproduction / viviparous / iteroparous).
 
 rules:
   R0_lives_in_water: [lives_in_water]
   R1_swims: [swims]
   R2_swims_bony: [swims, bony_skeleton]
   R3_swims_bony_no_eardrum: [swims, bony_skeleton, "not has_eardrum"]
-  R4_R3_lays_eggs: [swims, bony_skeleton, "not has_eardrum", lays_eggs]
-  R5_no_eardrum_bony: [bony_skeleton, "not has_eardrum"]
+  R4_water_bony_no_eardrum: [lives_in_water, bony_skeleton, "not has_eardrum"]
+  R5_bony_no_eardrum: [bony_skeleton, "not has_eardrum"]
 
 decision_tree:
   max_depth: 3

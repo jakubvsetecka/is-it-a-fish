@@ -10,7 +10,8 @@
 
 Outputs (data/processed/): is_it_a_fish.csv, traits_long.csv, data_dictionary.csv,
 fish_label_taxa.csv, provenance.json. Interim (not published, data/interim/):
-traits_long_all.csv.gz, features_all.csv, traitbank_resource_summary.csv.
+traits_long_all.csv.gz, features_all.csv, features_direct.csv,
+traitbank_resource_summary.csv.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from common import ROOT, Paths, log, parse_args, run_metadata, stable_rank
+from common import ROOT, Paths, log, open_member, parse_args, run_metadata, stable_rank
 
 WD = "http://www.wikidata.org/entity/"
 GBIF = "https://www.gbif.org/species/"
@@ -48,7 +49,7 @@ def pick(columns, *candidates) -> str | None:
 
 
 def read_header(zf, name) -> list[str]:
-    with zf.open(name) as fh:
+    with open_member(zf, name) as fh:
         return pd.read_csv(fh, nrows=0).columns.tolist()
 
 
@@ -85,7 +86,7 @@ def link_eol(df: pd.DataFrame, zf: zipfile.ZipFile) -> pd.DataFrame:
     id_col = pick(cols, "page_id", "id") or cols[0]
     name_col = pick(cols, "canonical", "canonical_name", "scientific_name", "name")
     rank_col = pick(cols, "rank")
-    with zf.open(name) as fh:
+    with open_member(zf, name) as fh:
         pages = pd.read_csv(fh, usecols=[c for c in (id_col, name_col, rank_col) if c], dtype=str)
     pages = pages.rename(columns={id_col: "page_id", name_col: "canonical"})
     known = set(pages["page_id"])
@@ -123,7 +124,7 @@ def term_labels(zf: zipfile.ZipFile, paths: Paths) -> dict[str, str]:
                 labels[t["uri"]] = str(t["name"])
     try:
         name = member(zf, "terms.csv")
-        with zf.open(name) as fh:
+        with open_member(zf, name) as fh:
             terms = pd.read_csv(fh, dtype=str)
         uri, lab = pick(terms.columns, "uri"), pick(terms.columns, "name", "label")
         if uri and lab:
@@ -160,7 +161,7 @@ def extract_traits(zf, page_ids: set[str], chunk_rows: int) -> pd.DataFrame:
     # Inherited records: inferred.csv maps a page to a trait record of an ancestor.
     inf_name = member(zf, "inferred.csv")
     inf_cols = read_header(zf, inf_name)
-    with zf.open(inf_name) as fh:
+    with open_member(zf, inf_name) as fh:
         inferred = pd.read_csv(fh, usecols=inf_cols[:2], dtype=str)
     inferred.columns = ["target_page_id", "eol_pk"]
     inferred = inferred[inferred["target_page_id"].isin(page_ids)]
@@ -179,7 +180,7 @@ def extract_traits(zf, page_ids: set[str], chunk_rows: int) -> pd.DataFrame:
             raise SystemExit(f"traits.csv lacks a {need} column; header: {header}")
 
     parts, scanned = [], 0
-    with zf.open(name) as fh:
+    with open_member(zf, name) as fh:
         for chunk in pd.read_csv(fh, usecols=list(colmap), dtype=str, chunksize=chunk_rows):
             scanned += len(chunk)
             chunk = chunk.rename(columns=colmap)
@@ -358,6 +359,10 @@ def main() -> None:
     resources.to_csv(paths.resource_summary, index=False)
     feats_all = derive_features(traits, pages, cfg)
     feats_all.reset_index().to_csv(paths.features_all, index=False)
+    # Direct records only: without traits inherited from ancestor taxa, which often
+    # restate the taxonomy (e.g. a class-level "skeleton contains apatite").
+    feats_direct = derive_features(traits[~traits["inherited"].astype(bool)], pages, cfg)
+    feats_direct.reset_index().to_csv(paths.features_direct, index=False)
 
     # ---- published wide table
     feats_open = derive_features(open_traits, pages, cfg)

@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import zipfile
 
-from common import Paths, get, log, now_utc, parse_args, write_provenance
+from common import Paths, get, log, now_utc, open_member, parse_args, write_provenance
 
 
 def md5sum(path) -> str:
@@ -67,10 +67,16 @@ def main() -> None:
         for info in zf.infolist():
             if info.is_dir():
                 continue
-            with zf.open(info) as fh:
+            # Stream each member to its end: gives the real size (the zip lacks zip64
+            # records, so traits.csv declares 1.9 GB instead of 6.2 GB) and checks its CRC.
+            with open_member(zf, info) as fh:
                 header = fh.readline().decode("utf-8", "replace").strip()
-            members[info.filename] = {"bytes": info.file_size, "header": header}
-            log.info("  %-40s %8.0f MB  %s", info.filename, info.file_size / 1e6, header[:100])
+                size = len(header) + 1
+                for block in iter(lambda: fh.read(1 << 24), b""):
+                    size += len(block)
+            members[info.filename] = {"bytes": size, "declared_bytes": info.file_size,
+                                      "header": header}
+            log.info("  %-40s %8.0f MB  %s", info.filename, size / 1e6, header[:100])
 
     terms_ok = False
     try:

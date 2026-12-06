@@ -1,8 +1,9 @@
 """Step 5: evaluate the trait-based fish rules and a decision tree against the taxonomic label.
 
-Each rule is evaluated twice: on features from all TraitBank records ("all") and on
-features from openly licensed records only ("published", reproducible from the
-deposited data alone). A rule predicts "fish" when all its conditions hold, "not
+Each rule is evaluated on three feature sets: all TraitBank records ("all"), only
+records attached directly to the species ("direct", no traits inherited from ancestor
+taxa, which often restate the taxonomy), and only records of openly licensed
+resources ("published", reproducible from the deposited data alone). A rule predicts "fish" when all its conditions hold, "not
 fish" when one known condition fails, and "unknown" when a needed trait is missing.
 
 Outputs (results/): rule_metrics.csv, misclassified.csv, decision_tree_metrics.csv,
@@ -69,9 +70,13 @@ def main() -> None:
     groups = table["sampling_group"]
     feat_names = list(cfg["features"])
 
+    def interim(path):
+        return pd.read_csv(path, dtype={"eol_page_id": str}).set_index("eol_page_id") \
+                 .reindex(table.index)[feat_names]
+
     variants = {
-        "all": pd.read_csv(paths.features_all, dtype={"eol_page_id": str}).set_index("eol_page_id")
-                 .reindex(table.index)[feat_names],
+        "all": interim(paths.features_all),
+        "direct": interim(paths.features_direct),
         "published": table[[f"feature_{f}" for f in feat_names]].set_axis(feat_names, axis=1),
     }
     variants = {k: v.apply(lambda c: c.map({True: True, False: False, "True": True,
@@ -88,18 +93,17 @@ def main() -> None:
                     (g, table.index[groups == g]) for g in sorted(groups.unique())]:
                 rows.append({"variant": variant, "rule": rule, "conditions": " AND ".join(conds),
                              "group": grp, **metrics(truth[idx], pred[idx])})
-            if variant == "all":
-                wrong = pred.notna() & (pred.fillna(False).astype(bool) != truth)
-                for page in table.index[wrong]:
-                    r = table.loc[page]
-                    errors.append({
-                        "rule": rule,
-                        "error": "false_fish" if bool(pred[page]) else "missed_fish",
-                        "qid": r["qid"], "scientific_name": r["scientific_name"],
-                        "enwiki_url": r["enwiki_url"], "sampling_group": r["sampling_group"],
-                        "class": r["class"], "order": r["order"],
-                        **{f: feats.loc[page, f] for f in feat_names},
-                    })
+            wrong = pred.notna() & (pred.fillna(False).astype(bool) != truth)
+            for page in table.index[wrong]:
+                r = table.loc[page]
+                errors.append({
+                    "variant": variant, "rule": rule,
+                    "error": "false_fish" if bool(pred[page]) else "missed_fish",
+                    "qid": r["qid"], "scientific_name": r["scientific_name"],
+                    "enwiki_url": r["enwiki_url"], "sampling_group": r["sampling_group"],
+                    "class": r["class"], "order": r["order"],
+                    **{f: feats.loc[page, f] for f in feat_names},
+                })
 
     rm = pd.DataFrame(rows)
     rm.round(4).to_csv(paths.results / "rule_metrics.csv", index=False)
@@ -109,9 +113,11 @@ def main() -> None:
 
     # ---- decision tree baseline
     dt_cfg = cfg["decision_tree"]
+    traits_all = pd.read_csv(paths.traits_all, dtype={"target_page_id": str}, low_memory=False) \
+        .rename(columns={"target_page_id": "eol_page_id"})
     long_sources = {
-        "all": pd.read_csv(paths.traits_all, dtype={"target_page_id": str}, low_memory=False)
-                 .rename(columns={"target_page_id": "eol_page_id"}),
+        "all": traits_all,
+        "direct": traits_all[~traits_all["inherited"].astype(bool)],
         "published": pd.read_csv(paths.traits_long, dtype={"eol_page_id": str}, low_memory=False),
     }
     tree_rows, tree_txt = [], []
@@ -142,23 +148,33 @@ def plot(rm: pd.DataFrame, path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    d = rm[(rm["group"] == "overall") & (rm["variant"] == "all")].set_index("rule")
-    rules = list(d.index)
+    d0 = rm[rm["group"] == "overall"]
+    variants = list(dict.fromkeys(d0["variant"]))
+    rules = list(dict.fromkeys(d0["rule"]))
     y = np.arange(len(rules))
-    fig, ax = plt.subplots(figsize=(7, 0.55 * len(rules) + 1.2))
     h = 0.36
-    ax.barh(y - h / 2, d["precision"], h, label="Precision", color="#2a6f97")
-    ax.barh(y + h / 2, d["recall"], h, label="Recall", color="#e09f3e")
-    for yi, (p, r) in enumerate(zip(d["precision"], d["recall"])):
-        ax.text(p + 0.01, yi - h / 2, f"{p:.2f}", va="center", fontsize=8)
-        ax.text(r + 0.01, yi + h / 2, f"{r:.2f}", va="center", fontsize=8)
-    ax.set_yticks(y, [f"{r}\n(coverage {c:.0%})" for r, c in zip(rules, d["coverage"])], fontsize=8)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 1.08)
-    ax.set_xlabel("Share (animals with all needed traits known)")
-    ax.set_title("How well do trait rules recover the taxonomic fish label?", fontsize=10, loc="left")
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="lower right", fontsize=8)
+    fig, axes = plt.subplots(1, len(variants), figsize=(4.2 * len(variants), 0.55 * len(rules) + 1.6),
+                             sharey=True)
+    for ax, variant in zip(np.atleast_1d(axes), variants):
+        d = d0[d0["variant"] == variant].set_index("rule").reindex(rules)
+        ax.barh(y - h / 2, d["precision"].fillna(0), h, label="Precision", color="#2a6f97")
+        ax.barh(y + h / 2, d["recall"].fillna(0), h, label="Recall", color="#e09f3e")
+        for yi, (p, r) in enumerate(zip(d["precision"], d["recall"])):
+            ax.text((0 if pd.isna(p) else p) + 0.01, yi - h / 2, "n/a" if pd.isna(p) else f"{p:.2f}",
+                    va="center", fontsize=7)
+            ax.text((0 if pd.isna(r) else r) + 0.01, yi + h / 2, "n/a" if pd.isna(r) else f"{r:.2f}",
+                    va="center", fontsize=7)
+        ax.set_title(f"{variant} records", fontsize=9, loc="left")
+        ax.set_xlim(0, 1.15)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_yticks(y, [f"{r}\n(coverage {c:.0%})" for r, c in
+                          zip(rules, d["coverage"].fillna(0))], fontsize=7)
+    first = np.atleast_1d(axes)[0]
+    first.invert_yaxis()
+    first.legend(frameon=False, loc="lower right", fontsize=7)
+    fig.suptitle("How well do trait rules recover the taxonomic fish label?", fontsize=10, x=0.01,
+                 ha="left")
+    fig.supxlabel("Share among animals with all needed traits known", fontsize=8)
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
