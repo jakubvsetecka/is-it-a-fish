@@ -1,0 +1,145 @@
+variant,rule,conditions,group,subset,n,n_known,coverage,tp,fp,fn,tn,precision,recall,f1,recall_unknown_as_not_fish
+all,R0_lives_in_water,lives_in_water,overall,decidable,1500,1457,0.9713,599,397,0,461,0.6014,1.0,0.7511,0.9983
+all,R0_lives_in_water,lives_in_water,overall,complete_cases,1457,1457,1.0,599,397,0,461,0.6014,1.0,0.7511,1.0
+all,R0_lives_in_water,lives_in_water,aquatic_nonfish,decidable,450,427,0.9489,0,339,0,88,0.0,,,
+all,R0_lives_in_water,lives_in_water,aquatic_nonfish,complete_cases,427,427,1.0,0,339,0,88,0.0,,,
+all,R0_lives_in_water,lives_in_water,fish,decidable,600,599,0.9983,599,0,0,0,1.0,1.0,1.0,0.9983
+all,R0_lives_in_water,lives_in_water,fish,complete_cases,599,599,1.0,599,0,0,0,1.0,1.0,1.0,1.0
+all,R0_lives_in_water,lives_in_water,land_control,decidable,450,431,0.9578,0,58,0,373,0.0,,,
+all,R0_lives_in_water,lives_in_water,land_control,complete_cases,431,431,1.0,0,58,0,373,0.0,,,
+all,R1_swims,swims,overall,decidable,1500,862,0.5747,69,107,18,668,0.392,0.7931,0.5247,0.115
+all,R1_swims,swims,overall,complete_cases,862,862,1.0,69,107,18,668,0.392,0.7931,0.5247,0.7931
+all,R1_swims,swims,aquatic_nonfish,decidable,450,360,0.8,0,70,0,290,0.0,,,
+all,R1_swims,swims,aquatic_nonfish,complete_cases,360,360,1.0,0,70,0,290,0.0,,,
+all,R1_swims,swims,fish,decidable,600,87,0.145,69,0,18,0,1.0,0.7931,0.8846,0.115
+all,R1_swims,swims,fish,complete_cases,87,87,1.0,69,0,18,0,1.0,0.7931,0.8846,0.7931
+all,R1_swims,swims,land_control,decidable,450,415,0.9222,0,37,0,378,0.0,,,
+all,R1_swims,swims,land_control,complete_cases,415,415,1.0,0,37,0,378,0.0,,,
+all,R2_swims_bony,swims AND bony_skeleton,overall,decidable,1500,949,0.6327,69,106,18,756,0.3943,0.7931,0.5267,0.115
+all,R2_swims_bony,swims AND bony_skeleton,overall,complete_cases,862,862,1.0,69,106,18,669,0.3943,0.7931,0.5267,0.7931
+all,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,decidable,450,447,0.9933,0,69,0,378,0.0,,,
+all,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,complete_cases,360,360,1.0,0,69,0,291,0.0,,,
+all,R2_swims_bony,swims AND bony_skeleton,fish,decidable,600,87,0.145,69,0,18,0,1.0,0.7931,0.8846,0.115
+all,R2_swims_bony,swims AND bony_skeleton,fish,complete_cases,87,87,1.0,69,0,18,0,1.0,0.7931,0.8846,0.7931
+all,R2_swims_bony,swims AND bony_skeleton,land_control,decidable,450,415,0.9222,0,37,0,378,0.0,,,
+all,R2_swims_bony,swims AND bony_skeleton,land_control,complete_cases,415,415,1.0,0,37,0,378,0.0,,,
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,decidable,1500,910,0.6067,69,4,18,819,0.9452,0.7931,0.8625,0.115
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,complete_cases,717,717,1.0,69,4,18,626,0.9452,0.7931,0.8625,0.7931
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,408,0.9067,0,4,0,404,0.0,,,
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,215,215,1.0,0,4,0,211,0.0,,,
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,decidable,600,87,0.145,69,0,18,0,1.0,0.7931,0.8846,0.115
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,complete_cases,87,87,1.0,69,0,18,0,1.0,0.7931,0.8846,0.7931
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,decidable,450,415,0.9222,0,0,0,415,,,,
+all,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,complete_cases,415,415,1.0,0,0,0,415,,,,
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,decidable,1500,1432,0.9547,597,50,0,785,0.9227,1.0,0.9598,0.995
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,complete_cases,1271,1271,1.0,597,50,0,624,0.9227,1.0,0.9598,1.0
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,388,0.8622,0,50,0,338,0.0,,,
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,276,276,1.0,0,50,0,226,0.0,,,
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,decidable,600,597,0.995,597,0,0,0,1.0,1.0,1.0,0.995
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,complete_cases,597,597,1.0,597,0,0,0,1.0,1.0,1.0,1.0
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,decidable,450,447,0.9933,0,0,0,447,,,,
+all,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,complete_cases,398,398,1.0,0,0,0,398,,,,
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,decidable,1500,1402,0.9347,598,104,0,700,0.8519,1.0,0.92,0.9967
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,complete_cases,1294,1294,1.0,598,104,0,592,0.8519,1.0,0.92,1.0
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,389,0.8644,0,104,0,285,0.0,,,
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,281,281,1.0,0,104,0,177,0.0,,,
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,decidable,600,598,0.9967,598,0,0,0,1.0,1.0,1.0,0.9967
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,complete_cases,598,598,1.0,598,0,0,0,1.0,1.0,1.0,1.0
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,decidable,450,415,0.9222,0,0,0,415,,,,
+all,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,complete_cases,415,415,1.0,0,0,0,415,,,,
+direct,R0_lives_in_water,lives_in_water,overall,decidable,1500,1457,0.9713,599,397,0,461,0.6014,1.0,0.7511,0.9983
+direct,R0_lives_in_water,lives_in_water,overall,complete_cases,1457,1457,1.0,599,397,0,461,0.6014,1.0,0.7511,1.0
+direct,R0_lives_in_water,lives_in_water,aquatic_nonfish,decidable,450,427,0.9489,0,339,0,88,0.0,,,
+direct,R0_lives_in_water,lives_in_water,aquatic_nonfish,complete_cases,427,427,1.0,0,339,0,88,0.0,,,
+direct,R0_lives_in_water,lives_in_water,fish,decidable,600,599,0.9983,599,0,0,0,1.0,1.0,1.0,0.9983
+direct,R0_lives_in_water,lives_in_water,fish,complete_cases,599,599,1.0,599,0,0,0,1.0,1.0,1.0,1.0
+direct,R0_lives_in_water,lives_in_water,land_control,decidable,450,431,0.9578,0,58,0,373,0.0,,,
+direct,R0_lives_in_water,lives_in_water,land_control,complete_cases,431,431,1.0,0,58,0,373,0.0,,,
+direct,R1_swims,swims,overall,decidable,1500,60,0.04,7,23,0,30,0.2333,1.0,0.3784,0.0117
+direct,R1_swims,swims,overall,complete_cases,60,60,1.0,7,23,0,30,0.2333,1.0,0.3784,1.0
+direct,R1_swims,swims,aquatic_nonfish,decidable,450,24,0.0533,0,23,0,1,0.0,,,
+direct,R1_swims,swims,aquatic_nonfish,complete_cases,24,24,1.0,0,23,0,1,0.0,,,
+direct,R1_swims,swims,fish,decidable,600,7,0.0117,7,0,0,0,1.0,1.0,1.0,0.0117
+direct,R1_swims,swims,fish,complete_cases,7,7,1.0,7,0,0,0,1.0,1.0,1.0,1.0
+direct,R1_swims,swims,land_control,decidable,450,29,0.0644,0,0,0,29,,,,
+direct,R1_swims,swims,land_control,complete_cases,29,29,1.0,0,0,0,29,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,overall,decidable,1500,30,0.02,0,0,0,30,,,,0.0
+direct,R2_swims_bony,swims AND bony_skeleton,overall,complete_cases,0,0,,0,0,0,0,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,decidable,450,1,0.0022,0,0,0,1,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+direct,R2_swims_bony,swims AND bony_skeleton,fish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,land_control,decidable,450,29,0.0644,0,0,0,29,,,,
+direct,R2_swims_bony,swims AND bony_skeleton,land_control,complete_cases,0,0,,0,0,0,0,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,decidable,1500,30,0.02,0,0,0,30,,,,0.0
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,complete_cases,0,0,,0,0,0,0,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,1,0.0022,0,0,0,1,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,decidable,450,29,0.0644,0,0,0,29,,,,
+direct,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,complete_cases,0,0,,0,0,0,0,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,decidable,1500,461,0.3073,0,0,0,461,,,,0.0
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,complete_cases,0,0,,0,0,0,0,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,88,0.1956,0,0,0,88,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,decidable,450,373,0.8289,0,0,0,373,,,,
+direct,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,complete_cases,0,0,,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,decidable,1500,0,0.0,0,0,0,0,,,,0.0
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,complete_cases,0,0,,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,0,0.0,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,complete_cases,0,0,,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,decidable,450,0,0.0,0,0,0,0,,,,
+direct,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,complete_cases,0,0,,0,0,0,0,,,,
+published,R0_lives_in_water,lives_in_water,overall,decidable,1500,425,0.2833,79,207,45,94,0.2762,0.6371,0.3854,0.1317
+published,R0_lives_in_water,lives_in_water,overall,complete_cases,425,425,1.0,79,207,45,94,0.2762,0.6371,0.3854,0.6371
+published,R0_lives_in_water,lives_in_water,aquatic_nonfish,decidable,450,214,0.4756,0,198,0,16,0.0,,,
+published,R0_lives_in_water,lives_in_water,aquatic_nonfish,complete_cases,214,214,1.0,0,198,0,16,0.0,,,
+published,R0_lives_in_water,lives_in_water,fish,decidable,600,124,0.2067,79,0,45,0,1.0,0.6371,0.7783,0.1317
+published,R0_lives_in_water,lives_in_water,fish,complete_cases,124,124,1.0,79,0,45,0,1.0,0.6371,0.7783,0.6371
+published,R0_lives_in_water,lives_in_water,land_control,decidable,450,87,0.1933,0,9,0,78,0.0,,,
+published,R0_lives_in_water,lives_in_water,land_control,complete_cases,87,87,1.0,0,9,0,78,0.0,,,
+published,R1_swims,swims,overall,decidable,1500,2,0.0013,0,0,0,2,,,,0.0
+published,R1_swims,swims,overall,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R1_swims,swims,aquatic_nonfish,decidable,450,0,0.0,0,0,0,0,,,,
+published,R1_swims,swims,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+published,R1_swims,swims,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+published,R1_swims,swims,fish,complete_cases,0,0,,0,0,0,0,,,,
+published,R1_swims,swims,land_control,decidable,450,2,0.0044,0,0,0,2,,,,
+published,R1_swims,swims,land_control,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R2_swims_bony,swims AND bony_skeleton,overall,decidable,1500,176,0.1173,0,0,0,176,,,,0.0
+published,R2_swims_bony,swims AND bony_skeleton,overall,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,decidable,450,174,0.3867,0,0,0,174,,,,
+published,R2_swims_bony,swims AND bony_skeleton,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+published,R2_swims_bony,swims AND bony_skeleton,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+published,R2_swims_bony,swims AND bony_skeleton,fish,complete_cases,0,0,,0,0,0,0,,,,
+published,R2_swims_bony,swims AND bony_skeleton,land_control,decidable,450,2,0.0044,0,0,0,2,,,,
+published,R2_swims_bony,swims AND bony_skeleton,land_control,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,decidable,1500,700,0.4667,0,0,0,700,,,,0.0
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,overall,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,285,0.6333,0,0,0,285,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,0,0,,0,0,0,0,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,decidable,600,0,0.0,0,0,0,0,,,,0.0
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,fish,complete_cases,0,0,,0,0,0,0,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,decidable,450,415,0.9222,0,0,0,415,,,,
+published,R3_swims_bony_no_eardrum,swims AND bony_skeleton AND not has_eardrum,land_control,complete_cases,2,2,1.0,0,0,0,2,,,,
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,decidable,1500,831,0.554,79,3,45,704,0.9634,0.6371,0.767,0.1317
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,overall,complete_cases,241,241,1.0,79,3,45,114,0.9634,0.6371,0.767,0.6371
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,291,0.6467,0,3,0,288,0.0,,,
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,31,31,1.0,0,3,0,28,0.0,,,
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,decidable,600,124,0.2067,79,0,45,0,1.0,0.6371,0.7783,0.1317
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,fish,complete_cases,124,124,1.0,79,0,45,0,1.0,0.6371,0.7783,0.6371
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,decidable,450,416,0.9244,0,0,0,416,,,,
+published,R4_water_bony_no_eardrum,lives_in_water AND bony_skeleton AND not has_eardrum,land_control,complete_cases,86,86,1.0,0,0,0,86,,,,
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,decidable,1500,1401,0.934,598,103,0,700,0.8531,1.0,0.9207,0.9967
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,overall,complete_cases,1227,1227,1.0,598,103,0,526,0.8531,1.0,0.9207,1.0
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,decidable,450,388,0.8622,0,103,0,285,0.0,,,
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,aquatic_nonfish,complete_cases,214,214,1.0,0,103,0,111,0.0,,,
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,decidable,600,598,0.9967,598,0,0,0,1.0,1.0,1.0,0.9967
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,fish,complete_cases,598,598,1.0,598,0,0,0,1.0,1.0,1.0,1.0
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,decidable,450,415,0.9222,0,0,0,415,,,,
+published,R5_bony_no_eardrum,bony_skeleton AND not has_eardrum,land_control,complete_cases,415,415,1.0,0,0,0,415,,,,

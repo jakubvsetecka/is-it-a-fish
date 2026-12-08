@@ -1,0 +1,43 @@
+# Decision tree (all records), max_depth=3, 387 one-hot trait values, fitted on all 1500 animals
+# class 1 = fish
+|--- mineralized tissue contains = hydroxylapatite <= 0.50
+|   |--- mineralized skeleton contains = hydroxylapatite <= 0.50
+|   |   |--- migration = no <= 0.50
+|   |   |   |--- class: False
+|   |   |--- migration = no >  0.50
+|   |   |   |--- class: True
+|   |--- mineralized skeleton contains = hydroxylapatite >  0.50
+|   |   |--- class: True
+|--- mineralized tissue contains = hydroxylapatite >  0.50
+|   |--- class: True
+
+
+# Decision tree (direct records), max_depth=3, 335 one-hot trait values, fitted on all 1500 animals
+# class 1 = fish
+|--- habitat = terrestrial <= 0.50
+|   |--- habitat = marine benthic <= 0.50
+|   |   |--- ecomorphological guild = nectonic <= 0.50
+|   |   |   |--- class: True
+|   |   |--- ecomorphological guild = nectonic >  0.50
+|   |   |   |--- class: False
+|   |--- habitat = marine benthic >  0.50
+|   |   |--- geographic distribution = North West Atlantic <= 0.50
+|   |   |   |--- class: False
+|   |   |--- geographic distribution = North West Atlantic >  0.50
+|   |   |   |--- class: True
+|--- habitat = terrestrial >  0.50
+|   |--- class: False
+
+
+# Decision tree (published records), max_depth=3, 98 one-hot trait values, fitted on all 1500 animals
+# class 1 = fish
+|--- mineralized tissue contains = hydroxylapatite <= 0.50
+|   |--- mineralized skeleton contains = hydroxylapatite <= 0.50
+|   |   |--- mineralized skeleton contains = apatite <= 0.50
+|   |   |   |--- class: False
+|   |   |--- mineralized skeleton contains = apatite >  0.50
+|   |   |   |--- class: False
+|   |--- mineralized skeleton contains = hydroxylapatite >  0.50
+|   |   |--- class: True
+|--- mineralized tissue contains = hydroxylapatite >  0.50
+|   |--- class: True

@@ -1,0 +1,4 @@
+variant,n_features,evaluation,n,n_known,coverage,tp,fp,fn,tn,precision,recall,f1,recall_unknown_as_not_fish
+all,387,5-fold stratified CV,1500,1500,1.0,598,0,2,900,1.0,0.9967,0.9983,0.9967
+direct,335,5-fold stratified CV,1500,1500,1.0,589,120,11,780,0.8307,0.9817,0.8999,0.9817
+published,98,5-fold stratified CV,1500,1500,1.0,598,0,2,900,1.0,0.9967,0.9983,0.9967
