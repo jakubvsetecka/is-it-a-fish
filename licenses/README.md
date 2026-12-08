@@ -3,9 +3,8 @@
 TraitBank aggregates trait records from many contributing resources, each under its own terms.
 The dump on Zenodo has no license of its own ("not specified"), and its `metadata.csv` carries no
 license per record. `traitbank_resources.csv` records the license of each resource that matters
-for this dataset, with the evidence used (checked 2026-12-06; eol.org resource pages are behind a
-bot check and opendata.eol.org no longer resolves, so archived copies of the EOL open data
-portal were used).
+for this dataset, with the evidence used (checked 2026-12-06 against archived copies of the EOL resource pages
+and of the EOL open data portal, opendata.eol.org, which is no longer online).
 
 Eleven resources compiled by EOL from the literature (392, 499, 754, 930, 970, 971, 972, 973,
 979, 981, 1125) state no license. EOL's licensing policy (https://media.eol.org/info/eol_licensing_policy) says: "If
