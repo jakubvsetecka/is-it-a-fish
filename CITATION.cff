@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, and cite the dataset by its DOI."
+title: "is-it-a-fish"
+type: software
+authors:
+  - family-names: Vsetecka
+    given-names: Jakub
+    affiliation: TU Wien
+    orcid: "https://orcid.org/0009-0006-7193-454X"
+license: MIT
+repository-code: "https://github.com/jakubvsetecka/is-it-a-fish"
+keywords: [fish, taxonomy, species traits, Wikidata, GBIF, Encyclopedia of Life, FAIR data]
+references:
+  - type: dataset
+    title: "Is It a Fish? Labelled trait dataset and evaluation of rule-based fish definitions"
+    authors:
+      - family-names: Vsetecka
+        given-names: Jakub
+    publisher:
+      name: TU Wien
+    doi: 10.70124/6wfyq-mam70

@@ -327,6 +327,56 @@ FIXED_COLUMNS = [
 ]
 
 
+# ------------------------------------------------------------------ dictionary URIs
+DWC = "http://rs.tdwg.org/dwc/terms/"
+DCT = "http://purl.org/dc/terms/"
+WD = "http://www.wikidata.org/entity/"
+GBIFSP = "http://rs.gbif.org/terms/1.0/"
+OBIS = "http://rs.iobis.org/obis/terms/"
+# (table, column) -> URI of a standard term with the same meaning. "*" = any table.
+STANDARD_URIS = {
+    ("*", "qid"): DWC + "taxonID",
+    ("is_it_a_fish.csv", "wikidata_uri"): "http://www.w3.org/2002/07/owl#sameAs",
+    ("is_it_a_fish.csv", "gbif_key"): WD + "P846",
+    ("is_it_a_fish.csv", "gbif_uri"): "http://www.w3.org/2002/07/owl#sameAs",
+    ("*", "eol_page_id"): WD + "P830",
+    ("is_it_a_fish.csv", "eol_uri"): "http://www.w3.org/2002/07/owl#sameAs",
+    ("is_it_a_fish.csv", "scientific_name"): DWC + "scientificName",
+    ("is_it_a_fish.csv", "enwiki_url"): DCT + "references",
+    ("is_it_a_fish.csv", "phylum"): DWC + "phylum",
+    ("is_it_a_fish.csv", "class"): DWC + "class",
+    ("is_it_a_fish.csv", "order"): DWC + "order",
+    ("is_it_a_fish.csv", "family"): DWC + "family",
+    ("is_it_a_fish.csv", "gbif_marine"): GBIFSP + "isMarine",
+    ("is_it_a_fish.csv", "gbif_freshwater"): GBIFSP + "isFreshwater",
+    ("is_it_a_fish.csv", "gbif_terrestrial"): GBIFSP + "isTerrestrial",
+    ("is_it_a_fish.csv", "is_fish"): WD + "Q152",
+    ("is_it_a_fish.csv", "feature_swims"): "http://purl.obolibrary.org/obo/GO_0040011",
+    ("is_it_a_fish.csv", "feature_bony_skeleton"): "https://eol.org/schema/terms/mineralizedSkeletonContains",
+    ("is_it_a_fish.csv", "feature_has_eardrum"): "http://purl.obolibrary.org/obo/UBERON_0016490",
+    ("is_it_a_fish.csv", "feature_lives_in_water"): "http://purl.obolibrary.org/obo/RO_0002303",
+    ("traits_long.csv", "trait_record_id"): DWC + "measurementID",
+    ("traits_long.csv", "source_page_id"): WD + "P830",
+    ("traits_long.csv", "predicate_uri"): OBIS + "measurementTypeID",
+    ("traits_long.csv", "predicate_label"): DWC + "measurementType",
+    ("traits_long.csv", "value_uri"): OBIS + "measurementValueID",
+    ("traits_long.csv", "value_label"): DWC + "measurementValue",
+    ("traits_long.csv", "value_numeric"): DWC + "measurementValue",
+    ("traits_long.csv", "units"): DWC + "measurementUnit",
+    ("traits_long.csv", "resource_name"): DCT + "publisher",
+    ("traits_long.csv", "resource_license"): DCT + "license",
+    ("traits_long.csv", "source"): DCT + "source",
+    ("traits_long.csv", "citation"): DCT + "bibliographicCitation",
+}
+# Columns specific to this dataset, with no standard term. Defined by their description.
+LOCAL_COLUMNS = {"eol_link_method", "sampling_group", "sampling_anchor", "n_traits_published",
+                 "n_traits_all", "inherited", "resource_id"}
+
+
+def standard_uri(table: str, column: str) -> str | None:
+    return STANDARD_URIS.get((table, column)) or STANDARD_URIS.get(("*", column))
+
+
 def main() -> None:
     cfg, _ = parse_args(__doc__.splitlines()[0])
     paths = Paths(cfg)
@@ -431,6 +481,10 @@ def main() -> None:
                      "source": "EOL TraitBank" if col not in ("qid",) else "Wikidata", "uri": ""})
     dd = pd.DataFrame(rows)
     dd["table"] = dd.get("table").fillna("is_it_a_fish.csv") if "table" in dd else "is_it_a_fish.csv"
+    # Standard vocabulary terms (Darwin Core, Dublin Core, Wikidata, ...) for the fixed columns;
+    # trait_* columns already carry their TraitBank predicate URI.
+    dd["uri"] = [u if isinstance(u, str) and u else (standard_uri(t, c) or "")
+                 for t, c, u in zip(dd["table"], dd["column"], dd["uri"])]
     dd[["table", "column", "type", "description", "source", "uri", "coverage"]].to_csv(
         paths.data_dictionary, index=False)
 

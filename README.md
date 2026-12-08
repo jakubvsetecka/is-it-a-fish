@@ -16,11 +16,23 @@ no eardrum", ...) recover the taxonomic fish label.
 The exact versions, retrieval dates and query checksums of a run are written to
 `data/processed/provenance.json`.
 
+## How to cite
+
+Please cite the dataset (all versions) by its concept DOI:
+
+> Vsetecka, J. (2026). *Is It a Fish? Labelled trait dataset and evaluation of rule-based fish
+> definitions* [Data set]. TU Wien. https://doi.org/10.70124/6wfyq-mam70
+
+and this code as: Vsetecka, J. (2026). *is-it-a-fish* [Software].
+https://github.com/jakubvsetecka/is-it-a-fish (see also `CITATION.cff`). Please also cite the
+sources listed below.
+
 ## Folder structure
 
 ```
 is-it-a-fish/
 ├── README.md                   this file
+├── CITATION.cff                how to cite this code
 ├── LICENSE                     MIT (code)
 ├── config.yaml                 all parameters (samples, filters, rules), profiles "full" and "dev"
 ├── requirements.txt
